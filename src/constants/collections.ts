@@ -18,7 +18,8 @@ export const allowedCollections = [
     "degree_matches",
     "eligibility_checkers",
     "partner_forms",
-    "adviser_calls"
+    "adviser_calls",
+    "languages"
 ];
 
 export const validMonths = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];

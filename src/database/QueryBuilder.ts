@@ -91,6 +91,15 @@ export class QueryBuilder<T extends Document = Document> {
   }
 
   /**
+   * Update multiple documents by filter.
+   */
+  async updateMany(filter: Filter<T>, update: UpdateFilter<T> | Partial<T>): Promise<UpdateResult<T>> {
+    const hasOperator = Object.keys(update).some(key => key.startsWith('$'));
+    const finalUpdate = hasOperator ? update : { $set: update };
+    return await this.collection.updateMany(filter, finalUpdate as UpdateFilter<T>);
+  }
+
+  /**
    * Upsert a single document by filter.
    * If it exists, update it. If not, insert it.
    */
