@@ -6,6 +6,7 @@ import { encrypt, decrypt } from "../../utils/crypto";
 import { Course } from "../../models/Course";
 import { Subject } from "../../models/Subject";
 import { StudyRoute } from "../../models/StudyRoute";
+import { getFullImageUrl } from "../../utils/mediaUtils";
 
 @JsonController("/frontend/study-filter")
 export class FrontendStudyFilterController {
@@ -223,6 +224,119 @@ export class FrontendStudyFilterController {
             };
         } catch (error) {
             logger.error(`[FrontendStudyFilterController:handleFilter] Error occurred:`, error);
+            if (error instanceof HttpError) throw error;
+            throw new HttpError(500, "Internal server error");
+        }
+    }
+
+    @Post("/subject-courses")
+    async getSubjectsAndCourses(
+        @Req() req: any,
+        @Body() body: any
+    ) {
+        try {
+            console.log("jhjkhdfkhk")
+            let payload = body || {};
+            if (body && body.data) {
+                try {
+                    payload = decrypt(body.data);
+                } catch {
+                    payload = body;
+                }
+            }
+
+            const parseObjectId = (val: any): ObjectId | null => {
+                if (!val) return null;
+                if (val instanceof ObjectId) return val;
+                if (typeof val === "string") {
+                    const clean = val.trim();
+                    if (/^[0-9a-fA-F]{24}$/.test(clean)) {
+                        return new ObjectId(clean);
+                    }
+                }
+                return null;
+            };
+
+            const rawSubjectId = payload.subjectId ?? payload.subject;
+
+            const subjectDB = new QueryBuilder<Subject>("subjects");
+            const courseDB = new QueryBuilder<Course>("courses");
+
+            // 1. Fetch all active subjects
+            const subjectsList = await subjectDB.find(
+                { status: { $ne: false }, isDeleted: { $ne: true } },
+                { projection: { createdAt: 0, updatedAt: 0, isDeleted: 0 } }
+            );
+
+            const mappedSubjects = await Promise.all(subjectsList.map(async (s) => {
+                const slugVal = s.slug || s.title?.toLowerCase()?.trim().replace(/\s+/g, "-") || "";
+                const item: any = {
+                    _id: s._id?.toString(),
+                    title: s.title,
+                };
+                return item;
+            }));
+
+            // 2. Fetch courses based on subjectId
+            let coursesList: any[] = [];
+            const normalizedSubjectId = rawSubjectId !== undefined && rawSubjectId !== null ? String(rawSubjectId).trim() : "";
+            const hasSubjectFilter =
+                normalizedSubjectId !== "" &&
+                normalizedSubjectId !== "Any subject" &&
+                normalizedSubjectId !== "all";
+
+            const courseProjection = {
+                title: 1,
+                shortDescription: 1,
+                longDescription: 1,
+                slug: 1,
+                badges: 1,
+                entryRequirement: 1,
+                image: 1
+            };
+
+            if (hasSubjectFilter) {
+                const subjectObjId = parseObjectId(rawSubjectId);
+                if (subjectObjId) {
+                    coursesList = await courseDB.find(
+                        {
+                            status: { $ne: false },
+                            isDeleted: { $ne: true },
+                            $or: [{ subjects: subjectObjId }, { subject: subjectObjId }]
+                        },
+                        { projection: courseProjection }
+                    );
+                }
+            } else {
+                coursesList = await courseDB.find(
+                    {
+                        status: { $ne: false },
+                        isDeleted: { $ne: true }
+                    },
+                    { projection: courseProjection }
+                );
+            }
+
+            const mappedCourses = await Promise.all(coursesList.map(async (c: any) => ({
+                title: c.title || "",
+                description: c.shortDescription || c.longDescription || "",
+                slug: c.slug || "",
+                badges: c.badges || [],
+                entryRequirement: c.entryRequirement || [],
+                fullImageUrl: c.image ? await getFullImageUrl(c.image, req) : null
+            })));
+
+            return {
+                data: encrypt({
+                    success: true,
+                    data: {
+                        subjects: mappedSubjects,
+                        courses: mappedCourses
+                    }
+                })
+            };
+        } catch (error) {
+            logger.error(`[FrontendStudyFilterController:getSubjectsAndCourses] Error occurred:`, error);
             if (error instanceof HttpError) throw error;
             throw new HttpError(500, "Internal server error");
         }
