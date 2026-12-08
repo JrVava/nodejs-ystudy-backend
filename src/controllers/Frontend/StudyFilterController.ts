@@ -341,4 +341,112 @@ export class FrontendStudyFilterController {
             throw new HttpError(500, "Internal server error");
         }
     }
+
+    @Post("/route-courses")
+    async getRoutesAndCourses(
+        @Req() req: any,
+        @Body() body: any
+    ) {
+        try {
+            let payload = body || {};
+            if (body && body.data) {
+                try {
+                    payload = decrypt(body.data);
+                } catch {
+                    payload = body;
+                }
+            }
+
+            const parseObjectId = (val: any): ObjectId | null => {
+                if (!val) return null;
+                if (val instanceof ObjectId) return val;
+                if (typeof val === "string") {
+                    const clean = val.trim();
+                    if (/^[0-9a-fA-F]{24}$/.test(clean)) {
+                        return new ObjectId(clean);
+                    }
+                }
+                return null;
+            };
+
+            const rawRouteId = payload.routeId ?? payload.route;
+
+            const studyRouteDB = new QueryBuilder<StudyRoute>("study_routes");
+            const courseDB = new QueryBuilder<Course>("courses");
+
+            // 1. Fetch all active routes (_id and title only)
+            const routesList = await studyRouteDB.find(
+                { status: { $ne: false }, isDeleted: { $ne: true } },
+                { projection: { title: 1 } }
+            );
+
+            const mappedRoutes = routesList.map((r) => ({
+                _id: r._id?.toString(),
+                title: r.title
+            }));
+
+            // 2. Fetch courses based on routeId
+            let coursesList: any[] = [];
+            const normalizedRouteId = rawRouteId !== undefined && rawRouteId !== null ? String(rawRouteId).trim() : "";
+            const hasRouteFilter =
+                normalizedRouteId !== "" &&
+                normalizedRouteId !== "Any route" &&
+                normalizedRouteId !== "all";
+
+            const courseProjection = {
+                title: 1,
+                shortDescription: 1,
+                longDescription: 1,
+                slug: 1,
+                badges: 1,
+                entryRequirement: 1,
+                image: 1
+            };
+
+            if (hasRouteFilter) {
+                const routeObjId = parseObjectId(rawRouteId);
+                if (routeObjId) {
+                    coursesList = await courseDB.find(
+                        {
+                            status: { $ne: false },
+                            isDeleted: { $ne: true },
+                            $or: [{ routes: routeObjId }, { route: routeObjId }]
+                        },
+                        { projection: courseProjection }
+                    );
+                }
+            } else {
+                coursesList = await courseDB.find(
+                    {
+                        status: { $ne: false },
+                        isDeleted: { $ne: true }
+                    },
+                    { projection: courseProjection }
+                );
+            }
+
+            const mappedCourses = await Promise.all(coursesList.map(async (c: any) => ({
+                title: c.title || "",
+                description: c.shortDescription || c.longDescription || "",
+                slug: c.slug || "",
+                badges: c.badges || [],
+                entryRequirement: c.entryRequirement || [],
+                fullImageUrl: c.image ? await getFullImageUrl(c.image, req) : null
+            })));
+
+            return {
+                data: encrypt({
+                    success: true,
+                    data: {
+                        routes: mappedRoutes,
+                        courses: mappedCourses
+                    }
+                })
+            };
+        } catch (error) {
+            logger.error(`[FrontendStudyFilterController:getRoutesAndCourses] Error occurred:`, error);
+            if (error instanceof HttpError) throw error;
+            throw new HttpError(500, "Internal server error");
+        }
+    }
 }

@@ -1882,77 +1882,13 @@
     },
     {
         "page": "study-routes",
-        "section_1": {
-            "title": "Degrees",
-            "description": "Search, shortlist and choose a realistic route.",
-            "status": true
-        },
         "section_2": {
-            "badge": "Find degrees",
-            "title": "Study routes.",
-            "description": "Compare foundation, HND, top-up, online and blended routes.",
+            "badge": "Course results",
+            "title": "Available courses by qualification.",
+            "description": "Choose a qualification route, then compare courses with photo cards, locations, timetable and funding signals.",
             "status": true
         },
         "section_3": {
-            "badge": "YStudy resource",
-            "title": "Study Routes",
-            "description": "Understand the route that fits your qualifications: foundation year, HND, top-up or master’s.",
-            "status": true
-        },
-        "section_4": {
-            "title": "Need help choosing the right route?",
-            "description": "Use Degree Match Finder or speak to a YStudy adviser before applying.",
-            "status": true
-        },
-        "section_5": {
-            "cards": [
-                {
-                    "title": "Check if you can get funded.",
-                    "description": "Quickly understand if you may qualify for Student Finance, grants and flexible university routes."
-                },
-                {
-                    "title": "Apply with YStudy.",
-                    "description": "Send us your details and we’ll help you choose the right course, prepare documents and move forward."
-                },
-                {
-                    "title": "Speak with an adviser.",
-                    "description": "Not sure what to study, what you can get or which documents you need? Book a free call."
-                }
-            ],
-            "status": true
-        },
-        "section_6": {
-            "title": "Useful next steps",
-            "description": "Move from information to action. Compare degrees, check funding, explore careers and apply with support.",
-            "cards": [
-                {
-                    "title": "Find degrees",
-                    "link": "Quickly understand if you may qualify for Student Finance, grants and flexible university routes."
-                },
-                {
-                    "title": "Funding hub",
-                    "link": "Send us your details and we’ll help you choose the right course, prepare documents and move forward."
-                },
-                {
-                    "title": "Careers & salaries",
-                    "link": "Not sure what to study, what you can get or which documents you need? Book a free call."
-                },
-                {
-                    "title": "Degree Match",
-                    "link": "Not sure what to study, what you can get or which documents you need? Book a free call."
-                },
-                {
-                    "title": "Salary Checker",
-                    "link": "Not sure what to study, what you can get or which documents you need? Book a free call."
-                },
-                {
-                    "title": "Student guides",
-                    "link": "Not sure what to study, what you can get or which documents you need? Book a free call."
-                }
-            ],
-            "status": true
-        },
-        "section_7": {
             "badge": "Recommended routes",
             "title": "Clear course signals.",
             "description": "Use these signals to shortlist a realistic degree route, then ask an adviser to check funding and entry fit.",
@@ -2000,7 +1936,7 @@
             ],
             "status": true
         },
-        "section_8": {
+        "section_4": {
             "badge": "Ranking",
             "title": "Top flexible degrees.",
             "description": "Ranking components help users quickly understand the best route.",
@@ -2032,38 +1968,38 @@
             ],
             "status": true
         },
-        "section_9": {
+        "section_5": {
             "badge": "Subjects",
             "title": "What do you want to study?",
             "description": "Explore the strongest subject routes for adult learners and check funding, salary and study mode before applying.",
             "status": true
         },
-        "section_10": {
+        "section_6": {
             "badge": "Starting university",
             "title": "What to prepare before your course starts",
             "description": "Not sure what you'll need for student life? Use a simple checklist to plan the essentials, avoid last-minute stress and feel ready before your first week.",
             "image": "",
             "status": true
         },
-        "section_11": {
+        "section_7": {
             "badge": "Student and community",
             "title": "Trust and SEO card families.",
             "description": "Use these for community guides, student stories, adviser trust and testimonials.",
             "status": true
         },
-        "section_12": {
+        "section_8": {
             "badge": "Student Finance",
             "title": "Check funding before you choose a course.",
             "description": "Check Maintenance Loan, Tuition Fee Loan, grants, study mode risk and repayment basics before applying.",
             "status": true
         },
-        "section_13": {
+        "section_9": {
             "badge": "Important funding rule",
             "title": "Study mode can affect Maintenance Loan.",
             "description": "Online, distance-learning and weekend-only routes may not qualify for Maintenance Loan. Ask an adviser before choosing the course.",
             "status": true
         },
-        "section_14": {
+        "section_10": {
             "badge": "Comparison table",
             "title": "Check funding routes.",
             "description": "Clear decision signals for course shortlist, university comparison and funding guide pages.",
@@ -2106,7 +2042,7 @@
             ],
             "status": true
         },
-        "section_15": {
+        "section_11": {
             "badge": "Stay in touch",
             "title": "Your next step should feel organised.",
             "description": "Create a free account to save progress, find your best degree and track applications.",
