@@ -1,0 +1,50 @@
+[
+  {
+    "internalName": "home",
+    "background": {
+      "imageUrl": {
+        "$oid": "6b186bb21a56fcda64699b38"
+      },
+      "fullImageUrl": "",
+      "bgColor": "linear-gradient(90deg,rgba(5,20,43,.92) 0%,rgba(5,27,53,.80) 42%,rgba(6,32,60,.43) 75%,rgba(8,28,51,.16) 100%)"
+    },
+    "leftContent": {
+      "title": "Find a degree that builds your bright future. Testing demo",
+      "description": "Compare courses, Student Finance and flexible study routes before you apply — built for mature students and career changers. Testing demo",
+      "badgeText": "Free guidance for working adults. Testing demo",
+      "footerItems": [],
+      "sfeText": "",
+      "sfeLinkText": "",
+      "sfeLinkUrl": ""
+    },
+    "rightCard": {
+      "layoutType": "grid-2x2",
+      "title": "Snapshot",
+      "description": "",
+      "mainValue": "~£23,925",
+      "items": [
+        {
+          "title": "Take the English test",
+          "subtitle": "English check",
+          "description": "2-min level check — see if you meet course requirements.",
+          "value": "",
+          "icon": ""
+        },
+        {
+          "title": "Not sure what to choose?",
+          "subtitle": "Free adviser support",
+          "description": "Book a free adviser call before applying.",
+          "value": "",
+          "icon": ""
+        }
+      ]
+    },
+    "isActive": true,
+    "createdAt": {
+      "$date": "2026-07-02T13:06:04.001Z"
+    },
+    "updatedAt": {
+      "$date": "2026-12-08T20:54:24.138Z"
+    }
+  }
+]

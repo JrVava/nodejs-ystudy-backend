@@ -4,6 +4,7 @@ import { adminSeeder } from "./adminSeeder";
 import { navigationSeeder } from "./navigationSeeder";
 import { pageCmsDataSeeder } from "./pageCmsDataSeeder";
 import { formSendEmailSeeder } from "./formSendEmailSeeder";
+import { bannerSeeder } from "./bannerSeeder";
 
 const seeders = [
   {
@@ -21,6 +22,10 @@ const seeders = [
   {
     name: "Form Send Email Seeder",
     run: formSendEmailSeeder,
+  },
+  {
+    name: "Banner Seeder",
+    run: bannerSeeder,
   },
   // Add more here
   // { name: "Role Seeder", run: roleSeeder },
